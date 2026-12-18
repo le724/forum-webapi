@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Data
 public class User {
-    private Long userid;
+    private long userid;
     private String username;
     private String password;
 
