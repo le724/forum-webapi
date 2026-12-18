@@ -1,8 +1,28 @@
 package com.example.forumapi.Controller;
 
+import com.example.forumapi.Service.ForumService;
+import com.example.forumapi.dto.Forum;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
-public class ForumController {
+import java.util.List;
 
+@RestController
+@RequestMapping("/api/forum")
+public class ForumController {
+    private final ForumService forumService;
+
+    public ForumController(ForumService forumService) {
+        this.forumService = forumService;
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Forum>> findAll() {
+        List<Forum> forums = forumService.findAll();
+
+        // return new ResponseEntity<>(forum, HttpStatus.OK);
+        return ResponseEntity.ok(forums);
+    }
 }
