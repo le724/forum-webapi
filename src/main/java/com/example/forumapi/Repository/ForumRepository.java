@@ -15,4 +15,8 @@ public class ForumRepository {
     }
 
     public List<Forum> findAll() {return forumMapper.selectAll();}
+
+    public int insertForum(long userId,Forum forum) {
+        return forumMapper.insertForum(userId,forum);
+    }
 }

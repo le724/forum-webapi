@@ -3,10 +3,10 @@ package com.example.forumapi.Controller;
 import com.example.forumapi.Service.ForumService;
 import com.example.forumapi.dto.Forum;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.util.UriComponentsBuilder;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -24,5 +24,17 @@ public class ForumController {
 
         // return new ResponseEntity<>(forum, HttpStatus.OK);
         return ResponseEntity.ok(forums);
+    }
+
+    @PostMapping
+    public ResponseEntity<Forum> saveForum(@RequestParam long userId,
+                                           @RequestBody Forum forum,
+                                           UriComponentsBuilder uriBuilder) {
+        Forum createdForum = forumService.saveForum(userId, forum);
+
+        URI location = uriBuilder.path("api/forum/{id}")
+                .buildAndExpand(createdForum.getThreadId()).toUri();
+
+        return ResponseEntity.created(location).body(createdForum);
     }
 }
